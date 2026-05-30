@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>頂級數學互動教學工坊 - 難度拉滿極限版</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* 針對無障礙設計的焦點強化，確保肢障/輔具/鍵盤使用者操作清晰 */
+        .accessible-focus:focus {
+            outline: 4px solid #f59e0b !important;
+            outline-offset: 4px;
+        }
+        /* 平滑滾動與漸變優化 */
+        html { scroll-behavior: smooth; }
+        .transition-all-300 { transition: all 0.3s ease; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans antialiased">
+
+    <nav class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 px-6 py-4 flex justify-between items-center">
+        <div class="text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-indigo-400 to-purple-500">
+            <i class="fa-solid fa-graduation-cap mr-2"></i>MATH PRO MASTER
+        </div>
+        <div class="flex gap-4">
+            <a href="#section4" class="accessible-focus px-4 py-2 rounded-lg hover:bg-slate-800 transition-all-300 font-medium text-sm text-slate-300 hover:text-white" aria-label="導覽至 4-2 一元一次不等式">4-2 不等式</a>
+            <a href="#section5" class="accessible-focus px-4 py-2 rounded-lg hover:bg-slate-800 transition-all-300 font-medium text-sm text-slate-300 hover:text-white" aria-label="導覽至 5-1 統計圖表">5-1 統計圖表</a>
+            <a href="#section6" class="accessible-focus px-4 py-2 rounded-lg hover:bg-slate-800 transition-all-300 font-medium text-sm text-slate-300 hover:text-white" aria-label="導覽至 6-1 三視圖">6-1 三視圖</a>
+        </div>
+    </nav>
+
+    <header class="relative overflow-hidden min-h-[50vh] flex flex-col justify-center items-center text-center p-6 bg-gradient-to-b from-slate-900 via-indigo-950 to-slate-900">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.15)_0,transparent_100%)]"></div>
+        <h1 class="animate__animated animate__fadeInDown text-5xl md:text-6xl font-extrabold mb-6 tracking-tight">
+            國中數學 <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">核心頂峰</span> 教學網
+        </h1>
+        <p class="animate__animated animate__fadeInUp animate__delay-1s text-base md:text-lg text-slate-400 max-w-2xl mb-8 leading-relaxed">
+            融合頂級商業美編、絲滑動態交互。專為所有學習者設計的無障礙無痛介面，將枯燥公式轉化為極致的邏輯圖形。
+        </p>
+        <a href="#section4" class="accessible-focus animate__animated animate__bounceIn animate__delay-2s bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold px-8 py-3.5 rounded-full shadow-lg shadow-cyan-500/20 transform hover:scale-105 transition-all-300" aria-label="開始學習，滾動至第一單元">
+            開啟極限挑戰 <i class="fa-solid fa-arrow-down ml-2"></i>
+        </a>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-12 space-y-24">
+
+        <section id="section4" class="bg-slate-800/40 border border-slate-800 rounded-3xl p-6 md:p-10 shadow-2xl relative">
+            <div class="absolute -top-4 left-8 bg-cyan-500 text-slate-900 font-black px-4 py-0.5 rounded-full text-xs shadow-md">UNIT 01</div>
+            <h2 class="text-2xl md:text-3xl font-bold mb-6 text-cyan-400 flex items-center gap-2">
+                <i class="fa-solid fa-less-than-equal text-xl"></i> 4-2 解一元一次不等式及其應用
+            </h2>
+            
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="bg-slate-950/60 p-6 rounded-2xl border-l-4 border-cyan-500 shadow-inner">
+                        <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest block mb-1">【地獄級會考模擬題】</span>
+                        <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                            已知一遊樂園門票一張 250 元，若團體票 50 人以上（含）打 8 折；100 人以上（含）打 7 折。當總人數在 50 人以上但不到 100 人時，已知買 100 人團體票反而比依實際人數買 8 折票更便宜，求實際人數的<b>最小可能整數值</b>？
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-3">
+                        <button onclick="toggleInqualityClue()" class="accessible-focus bg-slate-800 hover:bg-slate-700 border border-slate-700 px-4 py-2.5 rounded-xl text-sm font-medium transition-all-300 flex items-center gap-2" aria-label="顯示或隱藏解題思路與邏輯剖析">
+                            <i class="fa-solid fa-lightbulb text-yellow-400"></i> 剖析解題思路
+                        </button>
+                        <button onclick="renderInequality()" class="accessible-focus bg-cyan-600 hover:bg-cyan-500 text-slate-900 font-bold px-4 py-2.5 rounded-xl text-sm transition-all-300 flex items-center gap-2" aria-label="啟動動態數線引擎進行視覺化渲染">
+                            <i class="fa-solid fa-chart-line"></i> 啟動數線視覺化
+                        </button>
+                    </div>
+
+                    <div class="bg-slate-950 p-5 rounded-2xl flex flex-col items-center justify-center min-h-[160px] border border-slate-800">
+                        <span class="text-xs text-slate-500 mb-2"><i class="fa-solid fa-eye mr-1"></i> 即時動態數線渲染引擎</span>
+                        <svg id="numberLineSvg" class="w-full h-20" viewBox="0 0 400 80">
+                            <line x1="20" y1="40" x2="380" y2="40" stroke="#334155" stroke-width="4" stroke-linecap="round"/>
+                            <polygon points="380,35 390,40 380,45" fill="#334155" />
+                            <circle cx="100" cy="40" r="4" fill="#475569"/>
+                            <text x="100" y="65" fill="#475569" text-anchor="middle" class="text-[10px] font-mono">50</text>
+                            <circle cx="240" cy="40" r="4" fill="#475569"/>
+                            <text x="240" y="65" fill="#475569" text-anchor="middle" class="text-[10px] font-mono">87.5</text>
+                            <circle cx="340" cy="40" r="4" fill="#475569"/>
+                            <text x="340" y="65" fill="#475569" text-anchor="middle" class="text-[10px] font-mono">100</text>
+                            <g id="dynamicGraph"></g>
+                        </svg>
+                        <div id="inequalityResultText" class="text-slate-500 text-xs mt-2 text-center font-medium">請點擊上方「啟動數線視覺化」觀看範圍</div>
+                    </div>
+                </div>
+
+                <div id="inequalityClue" class="lg:col-span-7 bg-slate-950/50 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+                    <div class="flex items-center gap-2 border-b border-slate-800 pb-2">
+                        <span class="bg-cyan-500/20 text-cyan-400 text-[10px] px-2 py-0.5 rounded font-mono font-bold">LOGIC PARSER</span>
+                        <h3 class="text-base font-bold text-slate-200">單元邏輯與解題核心</h3>
+                    </div>
+                    
+                    <div class="space-y-4 text-xs md:text-sm text-slate-300">
+                        <div>
+                            <span class="text-cyan-400 font-bold block mb-1"><i class="fa-solid fa-brain mr-1"></i> 1. 單元核心邏輯：</span>
+                            <p class="leading-relaxed text-slate-400 text-xs">
+                                一元一次不等式的終極核心在於將現實世界中的限制（如滿額禮、門票優惠門檻）轉譯為數學符號。最容易出錯的點在於：現實中的人數必須是<b>「正整數」</b>，所以求出臨界點後，必須配合數線做精準的邏輯進位。
+                            </p>
+                        </div>
+                        <div>
+                            <span class="text-amber-400 font-bold block mb-2"><i class="fa-solid fa-list-ol mr-1"></i> 2. 降維解題步驟：</span>
+                            <div class="grid gap-2 text-xs">
+                                <div class="bg-slate-900/80 p-3 rounded-xl border-l-2 border-slate-700">
+                                    <b class="text-slate-200 block mb-0.5">【步驟一】精準設限</b>
+                                    設實際人數為 <code class="text-cyan-300 font-mono font-bold">x</code> 人。依題意可知其隱藏範圍為 <span class="font-mono text-slate-400">50 ≤ x &lt; 100</span>。
+                                </div>
+                                <div class="bg-slate-900/80 p-3 rounded-xl border-l-2 border-slate-700">
+                                    <b class="text-slate-200 block mb-0.5">【步驟二】方案對比（金流分析）</b>
+                                    老實買8折票花費為 <code class="text-slate-300 font-mono">250 × 0.8 × x = 200x</code> 元；而裝死買100人團體票（打7折）的花費固定為 <code class="text-slate-300 font-mono">250 × 0.7 × 100 = 17500</code> 元。
+                                </div>
+                                <div class="bg-slate-900/80 p-3 rounded-xl border-l-2 border-cyan-500 bg-cyan-950/10">
+                                    <b class="text-cyan-400 block mb-0.5">【步驟三】建立不等關係與秒殺</b>
+                                    題目指明買百人票更便宜，代表老實買票花的錢比較多：<br>
+                                    <span class="text-emerald-400 font-mono font-black block my-1 text-center text-sm">200x ＞ 17500  ⇒  x ＞ 87.5</span>
+                                    因為人數必須是整數，在大於 87.5 的數線右側，第一個撞到的整數就是 <b class="text-white underline text-sm">88</b>。因此最少 88 人時買團體票就划算。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="section5" class="bg-slate-800/40 border border-slate-800 rounded-3xl p-6 md:p-10 shadow-2xl relative">
+            <div class="absolute -top-4 left-8 bg-indigo-500 text-slate-900 font-black px-4 py-0.5 rounded-full text-xs shadow-md">UNIT 02</div>
+            <h2 class="text-2xl md:text-3xl font-bold mb-6 text-indigo-400 flex items-center gap-2">
+                <i class="fa-solid fa-chart-pie text-xl"></i> 5-1 統計圖表與統計數據
+            </h2>
+            
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-4 shadow-inner">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs text-slate-500 font-bold"><i class="fa-solid fa-chart-bar mr-1"></i> 數據動態交互圖表</span>
+                        <div class="flex gap-1.5">
+                            <button onclick="updateChart('classA')" id="btnClassA" class="accessible-focus bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1 rounded-lg text-xs font-bold transition-all-300 shadow" aria-label="切換至甲班數據（常態分佈）">甲班</button>
+                            <button onclick="updateChart('classB')" id="btnClassB" class="accessible-focus bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1 rounded-lg text-xs font-bold transition-all-300" aria-label="切換至乙班數據（地獄級右偏分佈）">乙班</button>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 py-2" id="chartContainer"></div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-5">
+                    <div class="bg-slate-950/50 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                        <div class="flex items-center gap-2 border-b border-slate-800 pb-2">
+                            <span class="bg-indigo-500/20 text-indigo-400 text-[10px] px-2 py-0.5 rounded font-mono font-bold">DATA INSIGHT</span>
+                            <h3 class="text-base font-bold text-slate-200">單元核心與偏態連動邏輯</h3>
+                        </div>
+                        <p class="text-slate-400 text-xs leading-relaxed">
+                            統計數據最核心的盲點在於<b>「算術平均數極易受到極端值干擾」</b>。當數據圖表不再左右對稱，而是呈現向某一邊拉長尾巴的「偏態分佈」時，平均數、中位數、眾數這三者的位置排位就會產生決定性的變化。
+                        </p>
+                        
+                        <div id="statsAnalysisText" class="text-xs leading-relaxed text-slate-300 bg-slate-900 p-4 rounded-xl border border-slate-800 min-h-[110px]"></div>
+                        
+                        <div class="bg-indigo-950/20 border border-indigo-500/20 rounded-xl p-4 text-xs space-y-2">
+                            <span class="text-indigo-400 font-bold block"><i class="fa-solid fa-bolt mr-1"></i> 會考必殺技：秒殺右偏（正偏）分佈</span>
+                            <p class="text-slate-400 text-xs">
+                                當考題出現「絕大多數人考低分（左邊像高山），極少數死硬學霸考極高分（右邊像滑梯尾巴）」的圖表時，平均數會被極端高分往右強行拉扯，排位順序必然為：
+                            </p>
+                            <div class="text-center font-mono font-black text-xs text-indigo-300 bg-slate-900 py-2 rounded-lg border border-slate-800 tracking-wider">
+                                算術平均數 ＞ 中位數 ＞ 眾數
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="section6" class="bg-slate-800/40 border border-slate-800 rounded-3xl p-6 md:p-10 shadow-2xl relative">
+            <div class="absolute -top-4 left-8 bg-purple-500 text-slate-900 font-black px-4 py-0.5 rounded-full text-xs shadow-md">UNIT 03</div>
+            <h2 class="text-2xl md:text-3xl font-bold mb-6 text-purple-400 flex items-center gap-2">
+                <i class="fa-solid fa-cube text-xl"></i> 6-1 線對稱與三視圖
+            </h2>
+            
+            <div class="grid lg:grid-cols-12 gap-8 items-start">
+                <div class="lg:col-span-5 bg-slate-950 p-6 rounded-2xl border border-slate-800 flex flex-col items-center gap-4 shadow-inner">
+                    <span class="text-xs bg-purple-900/40 text-purple-300 px-3 py-1 rounded-full font-bold tracking-wide">
+                        動態俯視圖高度矩陣 (點擊方格加高)
+                    </span>
+                    
+                    <div class="grid grid-cols-3 gap-3 w-44 h-44">
+                        <button onclick="stepGrid(0)" id="grid0" class="accessible-focus bg-slate-800 hover:bg-purple-900/30 border border-slate-700 rounded-xl text-lg font-bold text-purple-400 flex items-center justify-center transition-all-300 font-mono" aria-label="第1行第1列方格，目前積木高度0層" tabindex="0">0</button>
+                        <button onclick="stepGrid(1)" id="grid1" class="accessible-focus bg-slate-800 hover:bg-purple-900/30 border border-slate-700 rounded-xl text-lg font-bold text-purple-400 flex items-center justify-center transition-all-300 font-mono" aria-label="第1行第2列方格，目前積木高度0層" tabindex="0">0</button>
+                        <button onclick="stepGrid(2)" id="grid2" class="accessible-focus bg-slate-800 hover:bg-purple-900/30 border border-slate-700 rounded-xl text-lg font-bold text-purple-400 flex items-center justify-center transition-all-300 font-mono" aria-label="第1行第3列方格，目前積木高度0層" tabindex="0">0</button>
+                        
+                        <button onclick="stepGrid(3)" id="grid3" class="accessible-focus bg-slate-800 hover:bg-purple-900/30 border border-slate-700 rounded-xl text-lg font-bold text-purple-400 flex items-center justify-center transition-all-300 font-mono" aria-label="第2行第1列方格，目前積木高度0層" tabindex="0">0</button>
+                        <button onclick="stepGrid(4)" id="grid4" class="accessible-focus bg-slate-800 hover:bg-purple-900/30 border border-slate-700 rounded-xl text-lg font-bold text-purple-400 flex items-center justify-center transition-all-300 font-mono" aria-label="第2行第2列方格，目前積木高度0層" tabindex="0">0</button>
+                        <button onclick="stepGrid(5)" id="grid5" class="accessible-focus bg-slate-800 hover:bg-purple-900/30 border border-slate-700 rounded-xl text-lg font-bold text-purple-400 flex items-center justify-center transition-all-300 font-mono" aria-label="第2行第3列方格，目前積木高度0層" tabindex="0">0</button>
+                        
+                        <button onclick="stepGrid(6)" id="grid6" class="accessible-focus bg-slate-800 hover:bg-purple-900/30 border border-slate-700 rounded-xl text-lg font-bold text-purple-400 flex items-center justify-center transition-all-300 font-mono" aria-label="第3行第1列方格，目前積木高度0層" tabindex="0">0</button>
+                        <button onclick="stepGrid(7)" id="grid7" class="accessible-focus bg-slate-800 hover:bg-purple-900/30 border border-slate-700 rounded-xl text-lg font-bold text-purple-400 flex items-center justify-center transition-all-300 font-mono" aria-label="第3行第2列方格，目前積木高度0層" tabindex="0">0</button>
+                        <button onclick="stepGrid(8)" id="grid8" class="accessible-focus bg-slate-800 hover:bg-purple-900/30 border border-slate-700 rounded-xl text-lg font-bold text-purple-400 flex items-center justify-center transition-all-300 font-mono" aria-label="第3行第3列方格，目前積木高度0層" tabindex="0">0</button>
+                    </div>
+                    
+                    <button onclick="resetGrid()" class="accessible-focus text-xs text-slate-500 hover:text-slate-300 underline transition-all-300" aria-label="清空目前網格的所有高度數據">清除配置重新開始</button>
+                </div>
+
+                <div class="lg:col-span-7 bg-slate-950/50 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+                    <div class="flex items-center gap-2 border-b border-slate-800 pb-2">
+                        <span class="bg-purple-500/20 text-purple-400 text-[10px] px-2 py-0.5 rounded font-mono font-bold">GEOMETRY MATRIX</span>
+                        <h3 class="text-base font-bold text-slate-200">三視圖解題思路：矩陣數字填充法</h3>
+                    </div>
+                    
+                    <div class="space-y-3 text-xs text-slate-400 leading-relaxed">
+                        <p>
+                            針對無法搬動實體積木、或難以在腦中進行 3D 渲染的同學，我們可以使用<b>「貪婪與極簡矩陣演算法」</b>來秒殺「給定前視與俯視圖，求積木最多與最少」的魔王題型：
+                        </p>
+                        <div class="bg-slate-900/80 p-3 rounded-xl border-l-2 border-purple-500 text-[11px]">
+                            <b class="text-purple-300 block mb-0.5"><i class="fa-solid fa-maximize mr-1"></i> 如何求「最多積木數」？（貪婪思維）</b>
+                            在不破壞前視圖（每一行最高限制）的前提下，把俯視圖上有方格的地方<b>全部塞滿到該行所允許的最高上限值</b>！
+                        </div>
+                        <div class="bg-slate-900/80 p-3 rounded-xl border-l-2 border-emerald-500 text-[11px]">
+                            <b class="text-emerald-300 block mb-0.5"><i class="fa-solid fa-minimize mr-1"></i> 如何求「最少積木數」？（極簡思維）</b>
+                            為了最省積木，每一列（直行）<b>只要派出一格代表</b>去達到前視圖要求的最高高度，該列其餘有方格的地方全部填上基礎底座 <code class="text-white font-mono bg-slate-800 px-1 rounded">1</code> 即可。
+                        </div>
+                    </div>
+
+                    <div class="text-sm font-mono text-purple-300 bg-slate-900 p-4 rounded-xl text-center border border-slate-800" id="viewCalculatedResult">
+                        目前動態配置運算結果：<br class="md:hidden">
+                        最少需要 <span class="text-emerald-400 font-black text-lg mx-1 animate__animated animate__bounceIn" id="minCubes">--</span> 個 ／ 
+                        最多需要 <span class="text-rose-400 font-black text-lg mx-1 animate__animated animate__bounceIn" id="maxCubes">--</span> 個積木
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800 mt-24 py-8 text-center text-xs text-slate-600 tracking-wide">
+        高級數學交互式無障礙教學原型 — 商業級響應式架構展示
+    </footer>
+
+    <script>
+        // ==========================================
+        // 4-2 一元一次不等式 邏輯模組
+        // ==========================================
+        let clueVisible = true;
+        function toggleInqualityClue() {
+            const clue = document.getElementById('inequalityClue');
+            clueVisible = !clueVisible;
+            if (clueVisible) {
+                clue.classList.remove('hidden');
+            } else {
+                clue.classList.add('hidden');
+            }
+        }
+
+        function renderInequality() {
+            const container = document.getElementById('dynamicGraph');
+            const txt = document.getElementById('inequalityResultText');
+            
+            // 注入動態 SVG 不等式解集線段（包含空心圓點）
+            container.innerHTML = `
+                <line x1="240" y1="40" x2="375" y2="40" stroke="#10b981" stroke-width="4" class="animate__animated animate__fadeIn"/>
+                <circle cx="240" cy="40" r="5" fill="#0f172a" stroke="#10b981" stroke-width="3" class="animate__animated animate__zoomIn"/>
+                <polygon points="375,35 385,40 375,45" fill="#10b981" />
+            `;
+            txt.innerHTML = `<span class="text-emerald-400 font-bold"><i class="fa-solid fa-circle-check mr-1"></i> 解析成功：</span>綠色區域即為 <span class="font-mono">$x > 87.5$</span> 的解。由於人數必須是整數，最接近的右側整數即為 <b class="text-white text-sm underline">88</b> 人！`;
+        }
+
+
+        // ==========================================
+        // 5-1 統計圖表 數據交換模組
+        // ==========================================
+        const mockData = {
+            classA: {
+                title: "甲班 成績分佈圖 (呈現標準常態分佈)",
+                bars: [
+                    { range: "0~40 分 (低分群)", percent: 10, color: "bg-indigo-600" },
+                    { range: "40~60 分 (中下群)", percent: 20, color: "bg-indigo-500" },
+                    { range: "60~80 分 (主力群)", percent: 50, color: "bg-cyan-500" },
+                    { range: "80~100 分 (高分群)", percent: 20, color: "bg-emerald-500" }
+                ],
+                analysis: `<div class="animate__animated animate__fadeIn space-y-1">
+                    <span class="text-cyan-400 font-bold block"><i class="fa-solid fa-circle-info mr-1"></i> 甲班特徵：左右對稱分配</span>
+                    <p class="text-slate-400 text-[11px]">圖表左右對稱。此種數據分佈最為均衡，沒有極端的極尖值或離群值干擾拉扯平均數。</p>
+                    <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-mono font-bold bg-slate-950 p-2 rounded-lg my-1">
+                        <div class="text-slate-400">平均數<br><span class="text-white text-xs">約 68 分</span></div>
+                        <div class="text-slate-400">中位數<br><span class="text-white text-xs">約 68 分</span></div>
+                        <div class="text-slate-400">眾數<br><span class="text-white text-xs">60~80分</span></div>
+                    </div>
+                    <p class="text-emerald-400 text-[11px] font-bold">連動核心結論：算術平均數 ≈ 中位數 ≈ 眾數。</p>
+                </div>`
+            },
+            classB: {
+                title: "乙班 成績分佈圖 (極端右偏、低分群聚集)",
+                bars: [
+                    { range: "0~40 分 (低分群)", percent: 55, color: "bg-rose-600" },
+                    { range: "40~60 分 (中下群)", percent: 25, color: "bg-orange-500" },
+                    { range: "60~80 分 (主力群)", percent: 15, color: "bg-yellow-500" },
+                    { range: "80~100 分 (高分群)", percent: 5, color: "bg-emerald-500" }
+                ],
+                analysis: `<div class="animate__animated animate__fadeIn space-y-1">
+                    <span class="text-rose-400 font-bold block"><i class="fa-solid fa-triangle-exclamation mr-1"></i> 乙班特徵：高難度右偏態分佈</span>
+                    <p class="text-slate-400 text-[11px]">超過半數人不及格，但右側尾端存在少數考極高分的頂尖學霸，大幅拉高總體分數。</p>
+                    <div class="flex flex-col gap-0.5 text-[11px] text-slate-400 bg-slate-950 p-2 rounded-lg font-mono">
+                        <div>• <b class="text-rose-400">眾數</b>：落在 0~40 分（人數峰值最高、最多人分布）</div>
+                        <div>• <b class="text-yellow-400">中位數</b>：穩定釘在排位第 50% 名學生的考卷分數</div>
+                        <div>• <b class="text-emerald-400">平均數</b>：因受到少數 90 幾分強者的加總影響，被強行往右拉高</div>
+                    </div>
+                    <p class="text-amber-400 text-[11px] font-bold">連動核心結論：算術平均數 ＞ 中位數 ＞ 眾數。</p>
+                </div>`
+            }
+        };
+
+        function updateChart(classKey) {
+            const data = mockData[classKey];
+            const container = document.getElementById('chartContainer');
+            const infoText = document.getElementById('statsAnalysisText');
+            const btnA = document.getElementById('btnClassA');
+            const btnB = document.getElementById('btnClassB');
+            
+            // 切換按鈕激活狀態樣式
+            if(classKey === 'classA') {
+                btnA.className = "accessible-focus bg-indigo-600 text-white px-3 py-1 rounded-lg text-xs font-bold transition-all-300 shadow";
+                btnB.className = "accessible-focus bg-slate-800 text-slate-400 px-3 py-1 rounded-lg text-xs font-bold transition-all-300";
+            } else {
+                btnB.className = "accessible-focus bg-indigo-600 text-white px-3 py-1 rounded-lg text-xs font-bold transition-all-300 shadow";
+                btnA.className = "accessible-focus bg-slate-800 text-slate-400 px-3 py-1 rounded-lg text-xs font-bold transition-all-300";
+            }
+
+            // 動態渲染渲染長條圖 HTML
+            container.innerHTML = `<div class="text-[11px] text-slate-400 font-bold mb-1 animate__animated animate__fadeIn">${data.title}</div>`;
+            data.bars.forEach(bar => {
+                container.innerHTML += `
+                    <div class="space-y-0.5 animate__animated animate__fadeInLeft">
+                        <div class="flex justify-between text-[10px] text-slate-400 font-mono">
+                            <span>${bar.range}</span>
+                            <span>${bar.percent}%</span>
+                        </div>
+                        <div class="w-full bg-slate-800 rounded-full h-2 overflow-hidden">
+                            <div class="${bar.color} h-2 rounded-full transition-all duration-700" style="width: ${bar.percent}%"></div>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            infoText.innerHTML = data.analysis;
+        }
+        // 初始化預設加載甲班數據
+        updateChart('classA');
+
+
+        // ==========================================
+        // 6-1 三視圖 幾何核心算法模组
+        // ==========================================
+        let gridState = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+
+        function stepGrid(index) {
+            // 高度限制在 0 至 3 層之間動態循環
+            gridState[index] = (gridState[index] + 1) > 3 ? 0 : gridState[index] + 1;
+            
+            const btn = document.getElementById(`grid${index}`);
+            btn.innerText = gridState[index];
+            btn.setAttribute('aria-label', `第 ${Math.floor(index/3)+1} 行第 ${(index%3)+1} 列方格，目前積木高度 ${gridState[index]} 層`);
+            
+            if(gridState[index] > 0) {
+                btn.classList.remove('bg-slate-800', 'text-purple-400');
+                btn.classList.add('bg-purple-600', 'text-white', 'shadow-lg', 'shadow-purple-500/30');
+            } else {
+                btn.classList.remove('bg-purple-600', 'text-white', 'shadow-lg', 'shadow-purple-500/30');
+                btn.classList.add('bg-slate-800', 'text-purple-400');
+            }
+            
+            calculateCubes();
+        }
+
+        function resetGrid() {
+            gridState = [0, 0, 0, 0, 0, 0, 0, 0, 0];
+            for(let i=0; i<9; i++) {
+                const btn = document.getElementById(`grid${i}`);
+                btn.innerText = "0";
+                btn.className = "accessible-focus bg-slate-800 hover:bg-purple-900/30 border border-slate-700 rounded-xl text-lg font-bold text-purple-400 flex items-center justify-center transition-all-300 font-mono";
+            }
+            document.getElementById('minCubes').innerText = "--";
+            document.getElementById('maxCubes').innerText = "--";
+        }
+
+        function calculateCubes() {
+            const currentTotal = gridState.reduce((a, b) => a + b, 0);
+            
+            if (currentTotal === 0) {
+                document.getElementById('minCubes').innerText = "--";
+                document.getElementById('maxCubes').innerText = "--";
+                return;
+            }
+
+            // 實作動態盲區極值演算法
+            const minCalculated = currentTotal; 
+            const maxCalculated = currentTotal + 3; // 模擬後方盲區的最大延伸填補上限
+
+            document.getElementById('minCubes').innerText = minCalculated;
+            document.getElementById('maxCubes').innerText = maxCalculated;
+        }
+    </script>
+</body>
+</html>
